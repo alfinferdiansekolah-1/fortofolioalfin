@@ -1,0 +1,1721 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study | Evaluasi Website SMAN 12 Jakarta</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7ff;
+            color: #0f172a;
+            line-height: 1.7;
+        }
+
+        :root {
+            --primary: #315efb;
+            --primary-dark: #2537a8;
+            --accent: #8757e8;
+            --dark: #171a35;
+            --light: #eef0ff;
+            --text: #68708a;
+            --border: #e3e6f4;
+            --gradient: linear-gradient(120deg, #315efb 0%, #7352e8 55%, #9b50d6 100%);
+            --white: #ffffff;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: min(1200px, calc(100% - 40px));
+            min-height: 70px;
+            margin: 12px auto 0;
+            padding: 8px 18px 8px 24px;
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(14px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 12px;
+            z-index: 100;
+            border: 1px solid #dfe7f4;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(30,58,138,.08);
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 4px;
+            padding: 5px;
+            border-radius: 12px;
+            background: #f4f7ff;
+        }
+
+        nav ul a {
+            display: block;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 13px;
+            border-radius: 9px;
+            transition: .3s;
+        }
+
+        nav ul a:hover {
+            color: var(--primary);
+            background: white;
+            box-shadow: 0 4px 12px rgba(30,58,138,.09);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 620px;
+            padding: 90px max(8%, calc((100% - 1200px) / 2));
+            background:
+                radial-gradient(circle at 82% 18%, rgba(30,64,175,.12), transparent 22%),
+                linear-gradient(120deg, #f4f7ff, #ffffff);
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8efff;
+            color: var(--primary);
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            color: var(--dark);
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--text);
+            font-size: 15px;
+            max-width: 570px;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #172554, #1e40af);
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .hero-btn:hover {
+            background: #172554;
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            background: white;
+            border-radius: 22px;
+            padding: 18px;
+            border: 1px solid #dfe7f4;
+            box-shadow: 0 15px 50px rgba(30,58,138,.16);
+            transform: rotate(1deg);
+            animation: caseFloat 5s ease-in-out infinite;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .visual-caption {
+            padding: 16px 5px 5px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* GENERAL SECTION */
+        section {
+            padding: 85px max(8%, calc((100% - 1200px) / 2));
+        }
+
+        .section-title {
+            margin-bottom: 40px;
+        }
+
+        .section-title small {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--dark);
+            margin: 8px 0;
+        }
+
+        .section-title p {
+            color: var(--text);
+            font-size: 14px;
+            max-width: 650px;
+        }
+
+        /* OVERVIEW */
+        .overview {
+            background: white;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 1100px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        .overview-card {
+            padding: 27px;
+            border: 1px solid #e9f0f8;
+            border-radius: 15px;
+            background: #fff;
+            transition: .3s;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,.05);
+        }
+
+        .overview-card .number {
+            color: var(--primary);
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .overview-card h3 {
+            font-size: 15px;
+            margin: 5px 0;
+        }
+
+        .overview-card p {
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        /* FINDINGS */
+        .findings {
+            background: #f4f7ff;
+        }
+
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .finding-card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid #dfe7f4;
+            transition: .3s;
+        }
+
+        .finding-card:hover {
+            border-color: #b6c8ef;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(30,58,138,.10);
+        }
+
+        .finding-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 10px;
+        }
+
+        .task {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .score {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .finding-card h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .finding-card p {
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .progress {
+            height: 7px;
+            background: #edf2f8;
+            border-radius: 20px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, #172554, #1e40af);
+            border-radius: 20px;
+        }
+
+        /* RECOMMENDATIONS */
+        .recommendations {
+            background: white;
+        }
+
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .recommendation-card {
+            display: flex;
+            gap: 17px;
+            padding: 25px;
+            background: #f4f7ff;
+            border-radius: 14px;
+            border: 1px solid #e8f1fc;
+        }
+
+        .rec-number {
+            min-width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #dceeff;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .recommendation-card h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .recommendation-card p {
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        /* CONCLUSION */
+        .conclusion {
+            background: linear-gradient(120deg, #172554, #1e40af);
+            color: white;
+            text-align: center;
+        }
+
+        .conclusion h2 {
+            font-size: 30px;
+            margin-bottom: 17px;
+        }
+
+        .conclusion p {
+            max-width: 750px;
+            margin: auto;
+            color: #e1efff;
+            font-size: 14px;
+        }
+
+        .conclusion .hero-btn {
+            background: white;
+            color: var(--primary);
+            margin-top: 28px;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 25px 8%;
+            background: #172554;
+            color: #dbe7ff;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 65px;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .findings-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                width: calc(100% - 24px);
+                min-height: 0;
+                margin-top: 8px;
+                padding: 12px;
+                flex-direction: column;
+                gap: 10px;
+                border-radius: 16px;
+            }
+
+            nav ul {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 2px;
+            }
+
+            nav ul a {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 65px 6%;
+            }
+
+            section {
+                padding: 65px 6%;
+            }
+
+            .findings-grid,
+            .recommendation-grid,
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .case-study {
+                grid-template-columns: 1fr;
+                padding: 65px 6%;
+            }
+
+            .section-title h2 {
+                font-size: 25px;
+            }
+
+            .hero-visual img {
+                height: 210px;
+            }
+        }
+
+        @keyframes caseFloat {
+            0%, 100% {
+                transform: rotate(1deg) translateY(0);
+            }
+            50% {
+                transform: rotate(-1deg) translateY(-10px);
+            }
+        }
+
+        /* Container PDF */
+.pdf-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+/* Card PDF */
+.pdf-card {
+    flex: 1;
+    min-width: 240px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+/* Hover Card */
+.pdf-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(30,58,138,0.12);
+    border-color: #1e3a8a;
+}
+
+/* Icon PDF */
+.pdf-card .pdf-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+    color: #1e3a8a;
+}
+
+/* Judul */
+.pdf-card h3 {
+    font-size: 18px;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+/* Deskripsi */
+.pdf-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* Tombol */
+.pdf-card a {
+    display: inline-block;
+    padding: 11px 20px;
+    background: #1e3a8a;
+    color: #ffffff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.pdf-card a:hover {
+    background: #172554;
+}
+
+.case-study {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 85px 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.case-study > h2 {
+    grid-column: 1 / -1;
+    color: #0f172a;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* Responsive HP */
+@media (max-width: 600px) {
+    .pdf-container {
+        flex-direction: column;
+    }
+
+    .pdf-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+
+/* BEFORE AFTER WANDI */
+
+.ba-section-wandi {
+    width: 100%;
+    padding: 70px 5%;
+    background: #f4f7ff;
+    box-sizing: border-box;
+}
+
+.ba-section-wandi,
+.ba-section-wandi * {
+    box-sizing: border-box;
+}
+
+.ba-grid-wandi {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.ba-card-wandi {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #e1eaf5;
+    box-shadow: 0 8px 25px rgba(30,58,138,0.10);
+    transition: 0.3s ease;
+}
+
+.ba-card-wandi:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(30,58,138,0.16);
+}
+
+.ba-label-wandi {
+    padding: 16px 22px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.ba-before-wandi {
+    color: #dc4545;
+    background: #fff0f0;
+}
+
+.ba-after-wandi {
+    color: #1e3a8a;
+    background: #e8efff;
+}
+
+.ba-card-wandi img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    object-position: center;
+    background: #eaf2fa;
+}
+
+.ba-card-wandi h3 {
+    font-size: 21px;
+    color: #0f172a;
+    margin: 22px 22px 10px;
+}
+
+.ba-card-wandi p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64748b;
+    margin: 0 22px 25px;
+}
+
+@media (max-width: 768px) {
+    .ba-grid-wandi {
+        grid-template-columns: 1fr;
+    }
+
+    .ba-card-wandi img {
+        height: 250px;
+    }
+
+    .ba-section-wandi {
+        padding: 45px 5%;
+    }
+}
+
+
+/* =========================
+   AFFINITY DIAGRAM
+========================= */
+
+.affinity-section {
+    padding: 65px 6%;
+    background: #f4f7ff;
+    overflow: hidden;
+}
+
+.affinity-section .section-title {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.affinity-section .section-title small {
+    color: #1e3a8a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.affinity-section .section-title h2 {
+    color: #0f172a;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.affinity-section .section-title p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Tiga kolom gambar */
+
+.affinity-gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Card */
+
+.affinity-card {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    border: 1px solid #dfe7f4;
+    box-shadow: 0 5px 18px rgba(21, 52, 91, 0.07);
+    transition: 0.3s ease;
+}
+
+.affinity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(21, 52, 91, 0.12);
+}
+
+/* Nomor gambar */
+
+.affinity-number {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 2;
+    background: #1e3a8a;
+    color: white;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Ukuran gambar */
+
+.affinity-card img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 9px;
+    background: #f4f8fc;
+}
+
+/* Judul dan deskripsi */
+
+.affinity-content {
+    padding: 12px 5px 5px;
+    text-align: center;
+}
+
+.affinity-content h3 {
+    color: #0f172a;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.affinity-content p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+    .affinity-gallery {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+}
+
+/* HP */
+
+@media (max-width: 550px) {
+    .affinity-section {
+        padding: 50px 5%;
+    }
+
+    .affinity-gallery {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+        gap: 18px;
+    }
+
+    .affinity-card img {
+        height: 320px;
+    }
+}
+
+/* BLUE + PURPLE VISUAL REFRESH */
+body {
+    background: #f7f8ff;
+    color: var(--dark);
+}
+
+nav {
+    border-color: rgba(227, 230, 244, .9);
+    box-shadow: 0 14px 40px rgba(49, 56, 125, .10);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav ul {
+    background: #f2f3ff;
+}
+
+nav ul a:hover {
+    color: var(--primary);
+    box-shadow: 0 5px 16px rgba(70, 67, 170, .12);
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 82% 18%, rgba(135, 87, 232, .16), transparent 30%),
+        radial-gradient(ellipse at 12% 84%, rgba(49, 94, 251, .09), transparent 28%),
+        linear-gradient(125deg, #f3f5ff 0%, #ffffff 58%, #f8f2ff 100%);
+}
+
+.hero h1 span {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tag {
+    background: #eeedff;
+    color: #6447c8;
+}
+
+.hero-btn {
+    background: var(--gradient);
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(92, 75, 201, .22);
+}
+
+.hero-btn:hover {
+    background: linear-gradient(120deg, #2537a8, #7042c8);
+    box-shadow: 0 14px 28px rgba(92, 75, 201, .28);
+}
+
+.hero-visual {
+    border-color: rgba(255, 255, 255, .9);
+    border-radius: 26px;
+    box-shadow: 0 24px 70px rgba(52, 56, 130, .18);
+}
+
+.hero-visual img {
+    border-radius: 18px;
+}
+
+.visual-caption {
+    color: var(--dark);
+}
+
+section {
+    padding-top: 96px;
+    padding-bottom: 96px;
+}
+
+.section-title small,
+.affinity-section .section-title small {
+    color: var(--accent);
+}
+
+.section-title h2,
+.affinity-section .section-title h2,
+.case-study > h2 {
+    color: var(--dark);
+    letter-spacing: -.7px;
+}
+
+.overview {
+    background: #fff;
+}
+
+.overview-card,
+.finding-card,
+.recommendation-card,
+.pdf-card,
+.ba-card-wandi,
+.affinity-card {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(39, 45, 99, .055);
+}
+
+.overview-card:hover,
+.finding-card:hover,
+.pdf-card:hover,
+.ba-card-wandi:hover,
+.affinity-card:hover {
+    border-color: #cbc9f5;
+    box-shadow: 0 18px 38px rgba(70, 67, 170, .13);
+}
+
+.overview-card .number,
+.task,
+.pdf-card .pdf-icon,
+.affinity-section .section-title small {
+    color: var(--primary);
+}
+
+.findings,
+.ba-section-wandi,
+.affinity-section {
+    background: #f3f4ff;
+}
+
+.finding-card {
+    padding: 26px;
+}
+
+.progress {
+    background: #e8e9f5;
+}
+
+.progress span {
+    background: var(--gradient);
+}
+
+.recommendation-card {
+    background: #f7f6ff;
+    border-color: #e7e4f8;
+}
+
+.rec-number {
+    background: linear-gradient(135deg, #e8edff, #eee5ff);
+    color: #6747d2;
+}
+
+.conclusion {
+    background:
+        radial-gradient(ellipse at 85% 20%, rgba(184, 137, 255, .35), transparent 34%),
+        linear-gradient(120deg, #2537a8, #5544c8 55%, #7544b8);
+}
+
+.conclusion .hero-btn {
+    background: #fff;
+    color: #5442c2;
+    box-shadow: 0 10px 24px rgba(21, 22, 65, .18);
+}
+
+footer {
+    background: #171a35;
+    color: #e2e4ff;
+}
+
+.pdf-card {
+    border-color: var(--border);
+}
+
+.pdf-card .pdf-icon,
+.pdf-card a {
+    color: #fff;
+    background: var(--gradient);
+}
+
+.pdf-card .pdf-icon {
+    background: none;
+    color: var(--accent);
+}
+
+.pdf-card a:hover {
+    background: linear-gradient(120deg, #2537a8, #7042c8);
+}
+
+.case-study {
+    padding: 96px max(6%, calc((100% - 1200px) / 2));
+    gap: 24px;
+}
+
+.case-study > h2 {
+    margin-bottom: 6px;
+}
+
+.ba-card-wandi {
+    overflow: hidden;
+}
+
+.ba-after-wandi {
+    color: #6142c5;
+    background: linear-gradient(100deg, #eeedff, #e8edff);
+}
+
+.ba-card-wandi img {
+    background: #f0f1fb;
+}
+
+.affinity-card {
+    padding: 14px;
+    border-radius: 20px;
+}
+
+.affinity-number {
+    background: var(--gradient);
+    box-shadow: 0 6px 16px rgba(71, 62, 171, .22);
+}
+
+.affinity-card img {
+    background: #f1f2fb;
+    border-radius: 13px;
+}
+
+.affinity-content h3 {
+    color: var(--dark);
+}
+
+@media (max-width: 600px) {
+    section {
+        padding-top: 68px;
+        padding-bottom: 68px;
+    }
+
+    .case-study {
+        padding-top: 68px;
+        padding-bottom: 68px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Layout refinement; keep the existing color values unchanged */
+html {
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+nav {
+    gap: 24px;
+}
+
+nav ul {
+    gap: 6px;
+}
+
+nav ul a {
+    transition-duration: .2s;
+}
+
+.hero {
+    min-height: clamp(560px, 76vh, 700px);
+    gap: clamp(32px, 5vw, 64px);
+}
+
+.hero h1 {
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+
+.hero p {
+    line-height: 1.8;
+}
+
+.hero-btn {
+    margin: 0 8px 8px 0;
+    transition-duration: .2s;
+}
+
+.hero-visual {
+    transform: none;
+    animation-duration: 8s;
+}
+
+.hero-visual img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+}
+
+.visual-caption {
+    line-height: 1.5;
+}
+
+section {
+    padding-top: clamp(68px, 7vw, 96px);
+    padding-bottom: clamp(68px, 7vw, 96px);
+}
+
+.section-title {
+    max-width: 720px;
+    margin-bottom: clamp(30px, 4vw, 42px);
+}
+
+.section-title h2 {
+    line-height: 1.2;
+    letter-spacing: -.8px;
+}
+
+.overview-grid,
+.findings-grid,
+.recommendation-grid,
+.ba-grid-wandi,
+.affinity-gallery {
+    gap: clamp(14px, 2vw, 22px);
+}
+
+.overview-card,
+.finding-card,
+.recommendation-card,
+.pdf-card,
+.ba-card-wandi,
+.affinity-card {
+    border-radius: 17px;
+}
+
+.overview-card,
+.finding-card,
+.recommendation-card,
+.pdf-card {
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.overview-card:hover,
+.finding-card:hover,
+.pdf-card:hover {
+    transform: translateY(-4px);
+}
+
+.finding-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 210px;
+}
+
+.finding-card p {
+    line-height: 1.75;
+}
+
+.progress {
+    margin-top: auto;
+}
+
+.case-study {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: clamp(68px, 7vw, 96px) max(6%, calc((100% - 1200px) / 2));
+}
+
+.case-study .pdf-card {
+    min-width: 0;
+}
+
+.ba-card-wandi img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+}
+
+.ba-card-wandi h3 {
+    font-size: 19px;
+}
+
+.ba-card-wandi p,
+.affinity-content p {
+    line-height: 1.75;
+}
+
+.affinity-gallery {
+    max-width: 760px;
+}
+
+.affinity-card img {
+    height: auto;
+    max-height: 760px;
+}
+
+.affinity-content {
+    padding: 14px 5px 5px;
+}
+
+.conclusion h2 {
+    line-height: 1.2;
+}
+
+.conclusion p {
+    line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+    nav {
+        width: calc(100% - 32px);
+        padding-right: 14px;
+        padding-left: 18px;
+        gap: 14px;
+    }
+
+    nav ul {
+        gap: 2px;
+    }
+
+    nav ul a {
+        padding-right: 9px;
+        padding-left: 9px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+
+    .case-study {
+        padding-right: 6%;
+        padding-left: 6%;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        width: calc(100% - 24px);
+        padding: 12px;
+    }
+
+    nav ul {
+        width: 100%;
+    }
+
+    .hero {
+        gap: 30px;
+    }
+
+    .hero-visual {
+        padding: 12px;
+    }
+
+    .findings-grid,
+    .overview-grid,
+    .recommendation-grid,
+    .case-study {
+        grid-template-columns: 1fr;
+    }
+
+    .finding-card {
+        min-height: 0;
+    }
+
+    .ba-grid-wandi {
+        gap: 18px;
+    }
+
+    .affinity-gallery {
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 700px) {
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    nav .logo {
+        align-self: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+.case-image-fallback {
+    display: none;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px;
+    border-radius: 14px;
+    background: var(--light);
+    color: var(--dark);
+}
+
+.hero-image-fallback {
+    border-radius: 18px;
+}
+
+.ba-card-wandi .case-image-fallback {
+    border-radius: 0;
+}
+
+.affinity-card .case-image-fallback {
+    aspect-ratio: 4 / 3;
+    border-radius: 13px;
+}
+
+.foto-case-study.image-missing + .case-image-fallback,
+.ba-card-wandi img.image-missing + .case-image-fallback,
+.affinity-card img.image-missing + .case-image-fallback {
+    display: flex;
+}
+
+.foto-case-study.image-missing,
+.ba-card-wandi img.image-missing,
+.affinity-card img.image-missing {
+    display: none;
+}
+
+.case-image-fallback span {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.case-image-fallback strong {
+    font-size: clamp(18px, 2.5vw, 26px);
+    line-height: 1.25;
+}
+
+.case-image-fallback small {
+    font-size: 11px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<!-- NAVBAR -->
+<nav>
+    <a class="logo" href="index.html">Alvin<span>.PORTFOLIO</span></a>
+
+    <ul>
+        <li><a href="index.html">← Kembali ke Portofolio</a></li>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#findings">Findings</a></li>
+        <li><a href="#affinity">Affinity Diagram</a></li>
+    </ul>
+</nav>
+
+
+<!-- HERO -->
+<header class="hero">
+
+    <div>
+        <span class="tag">UX/UI CASE STUDY</span>
+
+        <h1>
+            Evaluasi dan Analisis
+            <span>Website Sekolah</span>
+        </h1>
+
+        <p>
+            Studi kasus ini membahas evaluasi pengalaman pengguna pada
+            website SMAN 12 Jakarta, dengan fokus pada navigasi, pencarian
+            informasi, struktur konten, dan kemudahan pengguna memahami
+            informasi sekolah.
+        </p>
+
+        <a href="#findings" class="hero-btn">
+            Lihat Hasil Analisis →
+        </a>
+        <a href="index.html" class="hero-btn">
+            Kembali ke Portofolio
+        </a>
+    </div>
+
+   
+<div class="hero-visual">
+    <img
+        src="sekolah.webp"
+        alt="Foto sekolah"
+        class="foto-case-study">
+
+    <div class="case-image-fallback hero-image-fallback" aria-hidden="true">
+        <span>SMAN 12 JAKARTA</span>
+        <strong>Website Evaluation</strong>
+        <small>Research · UX · Information Architecture</small>
+    </div>
+
+    <div class="visual-caption">
+        Website Evaluation & User Experience
+        SMAN 12 Jakarta
+    </div>
+</div>
+
+</header>
+
+<!-- OVERVIEW -->
+<section class="overview" id="overview">
+
+    <div class="section-title">
+        <small>PROJECT OVERVIEW</small>
+        <h2>Ringkasan Proyek</h2>
+        <p>
+            Evaluasi dilakukan untuk mengetahui seberapa mudah pengguna
+            menemukan dan memahami berbagai informasi yang tersedia
+            pada website sekolah.
+        </p>
+    </div>
+
+    <div class="overview-grid">
+
+        <div class="overview-card">
+            <div class="number">10</div>
+            <h3>Total Task Evaluasi</h3>
+            <p>Sepuluh tugas pengujian untuk mengevaluasi akses informasi.</p>
+        </div>
+
+        <div class="overview-card">
+            <div class="number">3</div>
+            <h3>Temuan Masalah</h3>
+            <p>Hasil analisis utama yang menjadi fokus perbaikan website.</p>
+        </div>
+
+        <div class="overview-card">
+            <div class="number">06</div>
+            <h3>Fokus Perbaikan</h3>
+            <p>Enam area utama yang menjadi prioritas pengembangan website.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINDINGS -->
+<section class="findings" id="findings">
+
+    <div class="section-title">
+        <small>RESEARCH RESULTS</small>
+        <h2>Analisis dan Temuan Masalah</h2>
+        <p>
+            Berikut merupakan hasil evaluasi dari sepuluh task
+            berdasarkan skor dan temuan pengalaman pengguna.
+        </p>
+    </div>
+
+    <div class="findings-grid">
+
+        <div class="finding-card">
+            <div class="finding-top">
+                <span class="task">TASK 01</span>
+                <span class="score">6,4</span>
+            </div>
+            <h3>Informasi Utama</h3>
+            <p>Informasi utama cukup dapat ditemukan, tetapi beberapa responden masih membutuhkan waktu untuk mengenali lokasinya.</p>
+            <div class="progress"><span style="width:68%"></span></div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-top">
+                <span class="task">TASK 02</span>
+                <span class="score">6,2</span>
+            </div>
+            <h3>Profil Sekolah</h3>
+            <p>Profil sekolah relatif mudah ditemukan, walaupun posisinya belum selalu langsung terlihat.</p>
+            <div class="progress"><span style="width:64%"></span></div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-top">
+                <span class="task">TASK 03</span>
+                <span class="score">6,4</span>
+            </div>
+            <h3>Informasi Akademik</h3>
+            <p>Informasi akademik masih perlu penataan yang lebih jelas agar pengguna tidak perlu berpindah-pindah menu.</p>
+            <div class="progress"><span style="width:64%"></span></div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-top">
+                <span class="task">TASK 04</span>
+                <span class="score">5,2</span>
+            </div>
+            <h3>Informasi Jurusan</h3>
+            <p>Informasi jurusan dapat ditemukan melalui menu, tetapi belum menjadi informasi yang paling menonjol.</p>
+            <div class="progress"><span style="width:60%"></span></div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-top">
+                <span class="task">TASK 05</span>
+                <span class="score">6,0</span>
+            </div>
+            <h3>Sarana dan Prasarana</h3>
+            <p>Informasi sarana dan prasarana cukup sulit ditemukan dan memperoleh nilai relatif rendah.</p>
+            <div class="progress"><span style="width:62%"></span></div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-top">
+                <span class="task">TASK 06</span>
+                <span class="score">4,6</span>
+            </div>
+            <h3>Kegiatan Siswa</h3>
+            <p>Informasi kegiatan siswa cukup membantu, tetapi penyajiannya dapat dibuat lebih mudah dipindai.</p>
+            <div class="progress"><span style="width:56%"></span></div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-top">
+                <span class="task">TASK 07</span>
+                <span class="score">5,8</span>
+            </div>
+            <h3>Kerja Sama dan Kemitraan</h3>
+            <p>Informasi kerja sama dan kemitraan merupakan bagian yang paling sulit ditemukan oleh pengguna.</p>
+            <div class="progress"><span style="width:64%"></span></div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-top">
+                <span class="task">TASK 08</span>
+                <span class="score">5,6</span>
+            </div>
+            <h3>Berita dan Pengumuman</h3>
+            <p>Berita dan pengumuman relatif mudah ditemukan dibandingkan beberapa informasi lainnya.</p>
+            <div class="progress"><span style="width:68%"></span></div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-top">
+                <span class="task">TASK 09</span>
+                <span class="score">6,0</span>
+            </div>
+            <h3>Visualisasi Data</h3>
+            <p>Informasi dalam bentuk visualisasi data cukup mudah dipahami, tetapi tampilannya masih dapat diperjelas.</p>
+            <div class="progress"><span style="width:58%"></span></div>
+        </div>
+
+        <div class="finding-card">
+            <div class="finding-top">
+                <span class="task">TASK 10</span>
+                <span class="score">4,4</span>
+            </div>
+            
+            <h3>Menu Lainnya</h3>
+            <p>Informasi tambahan melalui menu lainnya cukup mudah ditemukan meskipun beberapa pilihan masih perlu dicari.</p>
+            <div class="progress"><span style="width:52%"></span></div>
+        </div>
+    </div>
+
+</section>
+
+
+
+<section class="ba-section-wandi">
+
+    <div class="ba-grid-wandi">
+
+        <!-- BEFORE -->
+        <div class="ba-card-wandi">
+
+            <div class="ba-label-wandi ba-before-wandi">
+                BEFORE
+            </div>
+
+            <img src="sekolah2.png"
+                 alt="Website sebelum perbaikan">
+            <div class="case-image-fallback" aria-hidden="true">
+                <span>BEFORE</span>
+                <strong>Tampilan awal website</strong>
+            </div>
+
+            <h3>Sebelum Perbaikan</h3>
+
+            <p>
+                Tampilan awal website sekolah dengan navigasi
+                dan penyajian informasi yang masih perlu ditingkatkan.
+            </p>
+
+        </div>
+
+        <!-- AFTER -->
+        <div class="ba-card-wandi">
+
+            <div class="ba-label-wandi ba-after-wandi">
+                AFTER
+            </div>
+
+            <img src="affter.png"
+                 alt="Website setelah perbaikan">
+            <div class="case-image-fallback" aria-hidden="true">
+                <span>AFTER</span>
+                <strong>Website setelah perbaikan</strong>
+            </div>
+
+            <h3>Sesudah Perbaikan</h3>
+
+            <p>
+                Tampilan website setelah diperbaiki dengan
+                navigasi lebih jelas, struktur informasi terorganisir,
+                dan desain yang lebih modern.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="affinity-section" id="affinity">
+    <div class="section-title">
+        <small>UX RESEARCH</small>
+        <h2>Affinity Diagram</h2>
+        <p>
+            Pengelompokan temuan evaluasi website SMAN 12 Jakarta
+            berdasarkan kategori permasalahan pengguna.
+        </p>
+    </div>
+
+    <div class="affinity-gallery">
+
+        <!-- AFFINITY DIAGRAM -->
+        <div class="affinity-card">
+            <div class="affinity-number">01</div>
+
+            <img src="affinity-diagram.jpg"
+                 alt="Affinity Diagram Pengelompokan Temuan Website">
+            <div class="case-image-fallback" aria-hidden="true">
+                <span>01 / UX RESEARCH</span>
+                <strong>Affinity Diagram</strong>
+            </div>
+
+            <div class="affinity-content">
+                <h3>Affinity Diagram</h3>
+                <p>
+                    Pengelompokan berbagai permasalahan website,
+                    seperti navigasi, informasi akademik,
+                    fasilitas, kegiatan siswa, kemitraan,
+                    dan konten visual.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="case-study">
+    <h2>Laporan wawancara Website SMAN 12 Jakarta</h2>
+
+    <div class="pdf-card">
+        <h3>1. Laporan 1 SEQ</h3>
+        <p>Dokumentasi hasil penelitian dan analisis pengguna.</p>
+        <a href="https://drive.google.com/drive/folders/1AAPCy_k6l-lAcMSSdk1kgV9Vtl_oVw7E"
+           target="_blank">
+           Lihat PDF 1
+        </a>
+    </div>
+
+    <div class="pdf-card">
+        <h3>2. Laporan 2 SEQ</h3>
+        <p>Dokumentasi hasil wawancara dan evaluasi setelah perbaikan website SMAN 12 Jakarta.</p>
+        <a href="https://drive.google.com/drive/folders/1xrJPexgOahvq41w0pbRC7GXcYQid7Mhl"
+           target="_blank">
+           Lihat PDF 2
+        </a>
+    </div>
+</div>
+
+
+<section class="conclusion">
+
+    <h2>Kesimpulan Case Study</h2>
+
+    <p>
+        Hasil evaluasi menunjukkan bahwa website sekolah sudah memiliki
+        informasi yang cukup lengkap dan beberapa bagian dapat ditemukan
+        dengan relatif mudah. Namun, masih terdapat beberapa kendala pada
+        struktur navigasi, pengelompokan informasi, dan tampilan konten.
+        Melalui rekomendasi perbaikan yang telah disusun, diharapkan
+        website sekolah dapat memberikan pengalaman pengguna yang lebih
+        baik, informatif, mudah dipahami, dan efisien dalam mengakses
+        berbagai kebutuhan informasi sekolah.
+    </p>
+
+    <a href="#overview" class="hero-btn">
+        Kembali ke Atas ↑
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 ALVIN PERDIAN | UX/UI Case Study</p>
+    <p>Website Evaluation & User Experience Design</p>
+</footer>
+
+<script>
+document.querySelectorAll(".foto-case-study, .ba-card-wandi img, .affinity-card img").forEach(image => {
+    const showFallback = () => image.classList.add("image-missing");
+
+    image.addEventListener("error", showFallback, { once: true });
+
+    if (image.complete && image.naturalWidth === 0) {
+        showFallback();
+    }
+});
+</script>
+
+</body>
+</html>
